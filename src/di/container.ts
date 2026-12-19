@@ -1,13 +1,15 @@
-import { createIntelligence, type Intelligence } from '@jterrazz/intelligence';
-import { createLogger, type LoggerPort } from '@jterrazz/telemetry';
+import { createIntelligence } from '@jterrazz/intelligence';
+import type { Intelligence } from '@jterrazz/intelligence';
+import { createLogger } from '@jterrazz/telemetry';
+import type { LoggerPort } from '@jterrazz/telemetry';
 import { Container, Injectable } from '@snap/ts-inject';
 import { default as nodeConfiguration } from 'config';
 
 import type { ConfigurationPort } from '../application/ports/inbound/configuration.port.js';
 import type { ServerPort } from '../application/ports/inbound/server.port.js';
-import { type TransactionCategorizerAgentPort } from '../application/ports/outbound/agents/transaction-categorizer.agent.js';
-import { type AccountRepositoryPort } from '../application/ports/outbound/persistence/account-repository.port.js';
-import { type TransactionRepositoryPort } from '../application/ports/outbound/persistence/transaction-repository.port.js';
+import type { TransactionCategorizerAgentPort } from '../application/ports/outbound/agents/transaction-categorizer.agent.js';
+import type { AccountRepositoryPort } from '../application/ports/outbound/persistence/account-repository.port.js';
+import type { TransactionRepositoryPort } from '../application/ports/outbound/persistence/transaction-repository.port.js';
 import { GetAccountsUseCase } from '../application/use-cases/accounts/get-accounts.use-case.js';
 import { NodeConfigAdapter } from '../infrastructure/inbound/configuration/node-config.adapter.js';
 import { GetAccountsController } from '../infrastructure/inbound/server/accounts/get-accounts.controller.js';

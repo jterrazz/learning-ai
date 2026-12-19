@@ -1,13 +1,3 @@
-import { intelligence } from '@jterrazz/intelligence/oxlint';
-import { oxlint } from '@jterrazz/typescript';
-import { defineConfig } from 'oxlint';
+import { oxlintConfig } from '@jterrazz/typescript/oxlint';
 
-export default defineConfig({
-    extends: [oxlint.node, oxlint.hexagonal],
-    jsPlugins: intelligence.jsPlugins,
-    rules: {
-        ...intelligence.rules,
-        'import/exports-last': 'off',
-        'typescript/parameter-properties': 'off',
-    },
-});
+export default await oxlintConfig(import.meta.url);

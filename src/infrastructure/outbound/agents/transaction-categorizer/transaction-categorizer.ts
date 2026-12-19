@@ -1,9 +1,11 @@
-import { type LoggerPort } from '@jterrazz/telemetry';
-import { generateText, type LanguageModel, Output } from 'ai';
+import type { LoggerPort } from '@jterrazz/telemetry';
+import { generateText, Output } from 'ai';
+import type { LanguageModel } from 'ai';
 import { z } from 'zod';
 
-import { type TransactionCategorizerAgentPort } from '../../../../application/ports/outbound/agents/transaction-categorizer.agent.js';
-import { type Transaction, TransactionCategory } from '../../../../domain/transaction.entity.js';
+import type { TransactionCategorizerAgentPort } from '../../../../application/ports/outbound/agents/transaction-categorizer.agent.js';
+import { TransactionCategory } from '../../../../domain/transaction.entity.js';
+import type { Transaction } from '../../../../domain/transaction.entity.js';
 import { buildPrompt, buildSystemPrompt } from './transaction-categorizer.prompt.js';
 
 export class TransactionCategorizerAgentAdapter implements TransactionCategorizerAgentPort {
@@ -11,7 +13,7 @@ export class TransactionCategorizerAgentAdapter implements TransactionCategorize
         categories: z.record(z.string(), z.enum(TransactionCategory)),
     });
 
-    public readonly name = 'TransactionCategorizerAgent';
+    readonly name = 'TransactionCategorizerAgent';
 
     constructor(
         private readonly model: LanguageModel,

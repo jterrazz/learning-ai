@@ -1,4 +1,4 @@
-import { type Account } from '../../../../domain/account.entity.js';
+import type { Account } from '../../../../domain/account.entity.js';
 
 /**
  * Account repository port – defines how account entities can be persisted and retrieved.
@@ -11,5 +11,5 @@ export interface AccountRepositoryPort {
 }
 
 export interface FindManyOptions {
-    currency?: string;
+    currency?: string | undefined;
 }

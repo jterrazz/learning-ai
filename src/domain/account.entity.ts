@@ -12,14 +12,14 @@ const accountSchema = z.object({
 export type AccountProps = z.input<typeof accountSchema>;
 
 export class Account {
-    public readonly balance: number;
-    public readonly bic: string;
-    public readonly country: string;
-    public readonly currency: string;
-    public readonly iban: string;
-    public readonly name: string;
+    readonly balance: number;
+    readonly bic: string;
+    readonly country: string;
+    readonly currency: string;
+    readonly iban: string;
+    readonly name: string;
 
-    public constructor(data: AccountProps) {
+    constructor(data: AccountProps) {
         const result = accountSchema.safeParse(data);
 
         if (!result.success) {

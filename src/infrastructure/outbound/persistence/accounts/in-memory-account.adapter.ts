@@ -1,13 +1,10 @@
-import {
-    type AccountRepositoryPort,
-    type FindManyOptions,
+import type {
+    AccountRepositoryPort,
+    FindManyOptions,
 } from '../../../../application/ports/outbound/persistence/account-repository.port.js';
-import { type Account } from '../../../../domain/account.entity.js';
-import {
-    type InMemoryAccountRecord,
-    mapAccountToDomain,
-    mapAccountToPersistence,
-} from './in-memory-account.mapper.js';
+import type { Account } from '../../../../domain/account.entity.js';
+import { mapAccountToDomain, mapAccountToPersistence } from './in-memory-account.mapper.js';
+import type { InMemoryAccountRecord } from './in-memory-account.mapper.js';
 
 /**
  * Simple, thread-unsafe in-memory implementation of the {@link AccountRepositoryPort}.
@@ -46,7 +43,7 @@ export class InMemoryAccountAdapter implements AccountRepositoryPort {
      *
      * Currently supports filtering by currency and will silently ignore unsupported options.
      */
-    public async findMany(options: FindManyOptions = {}): Promise<Account[]> {
+    async findMany(options: FindManyOptions = {}): Promise<Account[]> {
         const { currency } = options;
 
         let filteredRecords = this.records;
@@ -62,7 +59,7 @@ export class InMemoryAccountAdapter implements AccountRepositoryPort {
     /**
      * Adds a new account to the in-memory store. Handy in tests.
      */
-    public insert(account: Account): void {
+    insert(account: Account): void {
         this.records.push(mapAccountToPersistence(account));
     }
 }

@@ -1,7 +1,4 @@
-import {
-    type Transaction,
-    type TransactionCategory,
-} from '../../../../domain/transaction.entity.js';
+import type { Transaction, TransactionCategory } from '../../../../domain/transaction.entity.js';
 
 export interface TransactionCategorizerAgentPort {
     /**

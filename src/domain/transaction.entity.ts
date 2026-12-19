@@ -22,13 +22,13 @@ const transactionSchema = z.object({
 export type TransactionProps = z.input<typeof transactionSchema>;
 
 export class Transaction {
-    public readonly accountIban: string;
-    public readonly amount: number;
-    public category?: TransactionCategory;
-    public readonly currency: string;
-    public readonly date: string;
-    public readonly description: string;
-    public readonly id: string;
+    readonly accountIban: string;
+    readonly amount: number;
+    category?: TransactionCategory | undefined;
+    readonly currency: string;
+    readonly date: string;
+    readonly description: string;
+    readonly id: string;
 
     constructor(data: TransactionProps) {
         const parsed = transactionSchema.safeParse(data);

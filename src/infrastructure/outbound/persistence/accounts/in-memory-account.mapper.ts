@@ -1,4 +1,5 @@
-import { Account, type AccountProps } from '../../../../domain/account.entity.js';
+import { Account } from '../../../../domain/account.entity.js';
+import type { AccountProps } from '../../../../domain/account.entity.js';
 
 // Defines the shape of an account record as it is stored in the in–memory database
 export type InMemoryAccountRecord = AccountProps;

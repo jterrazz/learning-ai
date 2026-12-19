@@ -1,6 +1,6 @@
 import { Hono } from 'hono';
 
-import { type GetAccountsController } from './get-accounts.controller.js';
+import type { GetAccountsController } from './get-accounts.controller.js';
 
 export const createAccountsRouter = (getAccountsController: GetAccountsController) => {
     const app = new Hono();
