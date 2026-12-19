@@ -1,18 +1,18 @@
 import { serve } from '@hono/node-server';
-import { type LoggerPort } from '@jterrazz/telemetry';
+import type { LoggerPort } from '@jterrazz/telemetry';
 import { Hono } from 'hono';
 
-import {
-    type ServerConfiguration,
-    type ServerPort,
+import type {
+    ServerConfiguration,
+    ServerPort,
 } from '../../../application/ports/inbound/server.port.js';
-import { type AccountRepositoryPort } from '../../../application/ports/outbound/persistence/account-repository.port.js';
+import type { AccountRepositoryPort } from '../../../application/ports/outbound/persistence/account-repository.port.js';
 import { createAccountsRouter } from './accounts/accounts.routes.js';
-import { type GetAccountsController } from './accounts/get-accounts.controller.js';
+import type { GetAccountsController } from './accounts/get-accounts.controller.js';
 import { createHealthCheckRouter } from './health/health.routes.js';
 
 export class HonoServerAdapter implements ServerPort {
-    private app: Hono;
+    private readonly app: Hono;
     private server: null | ReturnType<typeof serve> = null;
 
     constructor(
@@ -24,20 +24,20 @@ export class HonoServerAdapter implements ServerPort {
         this.registerRoutes();
     }
 
-    public async request(
+    async request(
         path: string,
         options?: { body?: object | string; headers?: Record<string, string>; method?: string },
     ): Promise<Response> {
         const init: RequestInit = {
-            body: options?.body ? JSON.stringify(options.body) : undefined,
-            headers: options?.headers,
-            method: options?.method,
+            ...(options?.body ? { body: JSON.stringify(options.body) } : {}),
+            ...(options?.headers === undefined ? {} : { headers: options.headers }),
+            ...(options?.method === undefined ? {} : { method: options.method }),
         };
-        return this.app.request(path, init);
+        return await this.app.request(path, init);
     }
 
-    public async start(config: ServerConfiguration): Promise<void> {
-        return new Promise((resolve) => {
+    async start(config: ServerConfiguration): Promise<void> {
+        return await new Promise((resolve) => {
             this.logger.debug('Starting server', { host: config.host, port: config.port });
 
             this.server = serve(this.app, (info) => {
@@ -47,7 +47,7 @@ export class HonoServerAdapter implements ServerPort {
         });
     }
 
-    public async stop(): Promise<void> {
+    async stop(): Promise<void> {
         if (!this.server) {
             return;
         }

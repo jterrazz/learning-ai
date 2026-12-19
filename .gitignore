@@ -16,9 +16,9 @@ node_modules/
 dist
 
 # Test files
-/coverage/
 # Database from root
 /database/
 
 # Debug files
 debug/
+.artifacts/

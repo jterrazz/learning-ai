@@ -1,6 +1,6 @@
-import { type GetAccountsResult } from '../../../../application/use-cases/accounts/get-accounts.use-case.js';
-import { type Account } from '../../../../domain/account.entity.js';
-import { type Transaction } from '../../../../domain/transaction.entity.js';
+import type { GetAccountsResult } from '../../../../application/use-cases/accounts/get-accounts.use-case.js';
+import type { Account } from '../../../../domain/account.entity.js';
+import type { Transaction } from '../../../../domain/transaction.entity.js';
 
 type HttpAccount = {
     balance: number;
@@ -18,7 +18,7 @@ type HttpAccountResponse = {
 
 type HttpTransaction = {
     amount: number;
-    category?: string;
+    category?: string | undefined;
     currency: string;
     date: string;
     description: string;

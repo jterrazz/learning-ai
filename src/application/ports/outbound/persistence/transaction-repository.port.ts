@@ -1,4 +1,4 @@
-import { type Transaction } from '../../../../domain/transaction.entity.js';
+import type { Transaction } from '../../../../domain/transaction.entity.js';
 
 export interface FindManyOptions {
     accountIban?: string;

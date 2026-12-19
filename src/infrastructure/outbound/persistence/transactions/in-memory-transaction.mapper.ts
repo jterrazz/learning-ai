@@ -1,9 +1,10 @@
-import { Transaction, type TransactionCategory } from '../../../../domain/transaction.entity.js';
+import { Transaction } from '../../../../domain/transaction.entity.js';
+import type { TransactionCategory } from '../../../../domain/transaction.entity.js';
 
 export type InMemoryTransactionRecord = {
     accountIban: string;
     amount: number;
-    category?: TransactionCategory;
+    category?: TransactionCategory | undefined;
     currency: string;
     date: string;
     description: string;

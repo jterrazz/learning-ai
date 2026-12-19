@@ -1,8 +1,8 @@
-import { type Account } from '../../../domain/account.entity.js';
-import { type Transaction } from '../../../domain/transaction.entity.js';
-import { type TransactionCategorizerAgentPort } from '../../ports/outbound/agents/transaction-categorizer.agent.js';
-import { type AccountRepositoryPort } from '../../ports/outbound/persistence/account-repository.port.js';
-import { type TransactionRepositoryPort } from '../../ports/outbound/persistence/transaction-repository.port.js';
+import type { Account } from '../../../domain/account.entity.js';
+import type { Transaction } from '../../../domain/transaction.entity.js';
+import type { TransactionCategorizerAgentPort } from '../../ports/outbound/agents/transaction-categorizer.agent.js';
+import type { AccountRepositoryPort } from '../../ports/outbound/persistence/account-repository.port.js';
+import type { TransactionRepositoryPort } from '../../ports/outbound/persistence/transaction-repository.port.js';
 
 /**
  * Result returned by GetAccountsUseCase containing the raw domain accounts and
@@ -17,7 +17,7 @@ interface AccountWithTransactions {
  * Input parameters for the GetAccounts use case using domain value objects
  */
 export interface GetAccountsParams {
-    currency?: string;
+    currency?: string | undefined;
 }
 
 export interface GetAccountsResult {

@@ -1,11 +1,12 @@
-import { type LoggerPort } from '@jterrazz/telemetry';
-import { generateText, type LanguageModel, Output } from 'ai';
+import type { LoggerPort } from '@jterrazz/telemetry';
+import { generateText, Output } from 'ai';
+import type { LanguageModel } from 'ai';
 import { z } from 'zod';
 
-import {
-    type ExampleAgentPort,
-    type ExampleInput,
-    type ExampleResult,
+import type {
+    ExampleAgentPort,
+    ExampleInput,
+    ExampleResult,
 } from '../../../../application/ports/outbound/agents/example.agent.js';
 import { buildPrompt, buildSystemPrompt } from './example.prompt.js';
 
@@ -14,7 +15,7 @@ export class ExampleAgentAdapter implements ExampleAgentPort {
         definition: z.string(),
     });
 
-    public readonly name = 'ExampleAgent';
+    readonly name = 'ExampleAgent';
 
     constructor(
         private readonly model: LanguageModel,

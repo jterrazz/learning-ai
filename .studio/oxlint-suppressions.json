@@ -1,0 +1,170 @@
+{
+    "src/application/ports/inbound/configuration.port.ts": {
+        "jterrazz-typescript/comment-states-its-kind": {
+            "count": 1
+        }
+    },
+    "src/application/use-cases/accounts/__tests__/get-accounts.use-case.test.ts": {
+        "jterrazz-typescript/comment-states-its-kind": {
+            "count": 1
+        },
+        "typescript/no-non-null-assertion": {
+            "count": 3
+        },
+        "vitest/consistent-test-it": {
+            "count": 4
+        },
+        "vitest/prefer-lowercase-title": {
+            "count": 1
+        },
+        "vitest/prefer-strict-equal": {
+            "count": 3
+        }
+    },
+    "src/application/use-cases/accounts/get-accounts.use-case.ts": {
+        "jterrazz-typescript/comment-states-its-kind": {
+            "count": 3
+        },
+        "typescript/parameter-properties": {
+            "count": 3
+        },
+        "typescript/strict-boolean-expressions": {
+            "count": 1
+        },
+        "unicorn/no-array-for-each": {
+            "count": 2
+        }
+    },
+    "src/di/container.ts": {
+        "import/no-named-default": {
+            "count": 1
+        },
+        "jterrazz-typescript/comment-states-its-kind": {
+            "count": 8
+        }
+    },
+    "src/domain/transaction.entity.ts": {
+        "typescript/no-deprecated": {
+            "count": 1
+        }
+    },
+    "src/index.ts": {
+        "typescript/no-floating-promises": {
+            "count": 1
+        }
+    },
+    "src/infrastructure/inbound/configuration/__tests__/node-config.adapter.test.ts": {
+        "jterrazz-typescript/comment-states-its-kind": {
+            "count": 3
+        },
+        "no-inline-comments": {
+            "count": 2
+        },
+        "vitest/prefer-lowercase-title": {
+            "count": 1
+        },
+        "vitest/prefer-strict-equal": {
+            "count": 2
+        }
+    },
+    "src/infrastructure/inbound/server/accounts/accounts.routes.ts": {
+        "jterrazz-typescript/comment-states-its-kind": {
+            "count": 1
+        }
+    },
+    "src/infrastructure/inbound/server/accounts/get-accounts-request.handler.ts": {
+        "class-methods-use-this": {
+            "count": 1
+        },
+        "jterrazz-typescript/comment-states-its-kind": {
+            "count": 1
+        }
+    },
+    "src/infrastructure/inbound/server/accounts/get-accounts-response.presenter.ts": {
+        "class-methods-use-this": {
+            "count": 1
+        },
+        "typescript/unbound-method": {
+            "count": 1
+        }
+    },
+    "src/infrastructure/inbound/server/accounts/get-accounts.controller.ts": {
+        "typescript/parameter-properties": {
+            "count": 1
+        }
+    },
+    "src/infrastructure/inbound/server/health/health.routes.ts": {
+        "jterrazz-typescript/comment-states-its-kind": {
+            "count": 1
+        },
+        "typescript/prefer-nullish-coalescing": {
+            "count": 1
+        },
+        "typescript/strict-boolean-expressions": {
+            "count": 1
+        },
+        "unicorn/no-array-reduce": {
+            "count": 1
+        }
+    },
+    "src/infrastructure/inbound/server/hono.adapter.ts": {
+        "typescript/await-thenable": {
+            "count": 1
+        },
+        "typescript/no-confusing-void-expression": {
+            "count": 1
+        },
+        "typescript/parameter-properties": {
+            "count": 3
+        },
+        "typescript/strict-boolean-expressions": {
+            "count": 1
+        }
+    },
+    "src/infrastructure/outbound/agents/example/example.ts": {
+        "jterrazz-typescript/comment-states-its-kind": {
+            "count": 1
+        },
+        "typescript/no-deprecated": {
+            "count": 1
+        },
+        "typescript/parameter-properties": {
+            "count": 2
+        }
+    },
+    "src/infrastructure/outbound/agents/transaction-categorizer/transaction-categorizer.ts": {
+        "jterrazz-typescript/comment-states-its-kind": {
+            "count": 1
+        },
+        "typescript/no-deprecated": {
+            "count": 1
+        },
+        "typescript/parameter-properties": {
+            "count": 2
+        }
+    },
+    "src/infrastructure/outbound/persistence/accounts/in-memory-account.adapter.ts": {
+        "jterrazz-typescript/comment-no-longer-than-its-function": {
+            "count": 1
+        },
+        "jterrazz-typescript/comment-states-its-kind": {
+            "count": 1
+        },
+        "typescript/strict-boolean-expressions": {
+            "count": 1
+        }
+    },
+    "src/infrastructure/outbound/persistence/accounts/in-memory-account.mapper.ts": {
+        "jterrazz-typescript/comment-no-longer-than-its-function": {
+            "count": 1
+        },
+        "jterrazz-typescript/comment-states-its-kind": {
+            "count": 1
+        }
+    },
+    "src/infrastructure/outbound/persistence/transactions/in-memory-transaction.adapter.ts": {
+        "typescript/strict-boolean-expressions": {
+            "count": 1
+        }
+    }
+}

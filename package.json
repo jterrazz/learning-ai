@@ -1,6 +1,7 @@
 {
     "name": "learning-ai",
     "version": "1.0.0",
+    "private": true,
     "author": "Jean-Baptiste Terrazzoni <contact@jterrazz.com>",
     "type": "module",
     "scripts": {
@@ -22,15 +23,13 @@
         "zod": "^4.4.3"
     },
     "devDependencies": {
-        "@jterrazz/typescript": "^6.1.0",
+        "@jterrazz/typescript": "^12.5.0",
         "@types/config": "^3.3.5",
         "@types/node": "^22.13.4",
-        "oxfmt": "^0.59.0",
-        "oxlint": "^1.74.0",
         "vitest": "^3.2.4",
         "vitest-mock-extended": "^3.1.1"
     },
     "engines": {
-        "node": "22.x.x"
+        "node": ">=24"
     }
 }

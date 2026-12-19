@@ -1,10 +1,10 @@
 import { LoggerLevelSchema } from '@jterrazz/telemetry';
 import { z } from 'zod';
 
-import {
-    type ConfigurationPort,
-    type InboundConfigurationPort,
-    type OutboundConfigurationPort,
+import type {
+    ConfigurationPort,
+    InboundConfigurationPort,
+    OutboundConfigurationPort,
 } from '../../../application/ports/inbound/configuration.port.js';
 
 const httpSchema = z.object({
@@ -28,9 +28,13 @@ const modelRefSchema = z.object({
     model: z.string().min(1),
 });
 
-const agentSchema = modelRefSchema.extend({
-    fallback: modelRefSchema.optional(),
-});
+const agentSchema = modelRefSchema
+    .extend({
+        fallback: modelRefSchema.optional(),
+    })
+    .transform(({ fallback, ...model }) =>
+        fallback === undefined ? model : { ...model, fallback },
+    );
 
 const intelligenceAgentsSchema = z.object({
     example: agentSchema,
@@ -72,11 +76,11 @@ export class NodeConfigAdapter implements ConfigurationPort {
         this.configuration = configurationSchema.parse(configurationInput);
     }
 
-    public getInboundConfiguration(): InboundConfigurationPort {
+    getInboundConfiguration(): InboundConfigurationPort {
         return this.configuration.inbound;
     }
 
-    public getOutboundConfiguration(): OutboundConfigurationPort {
+    getOutboundConfiguration(): OutboundConfigurationPort {
         return this.configuration.outbound;
     }
 }
