@@ -23,7 +23,8 @@
         "zod": "^4.4.3"
     },
     "devDependencies": {
-        "@jterrazz/typescript": "^12.5.0",
+        "@jterrazz/documentation": "^1.0.0",
+        "@jterrazz/typescript": "^13.0.0",
         "@types/config": "^3.3.5",
         "@types/node": "^22.13.4",
         "vitest": "^3.2.4",
